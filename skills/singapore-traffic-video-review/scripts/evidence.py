@@ -4,7 +4,7 @@ import math
 import datetime as dt
 from pathlib import Path
 from media import source_info
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from outputs import sha256_file
 
 RULES = Path(__file__).resolve().parents[1] / "rules"
@@ -37,10 +37,24 @@ def times(path):
     return source_info(path)[0]
 
 
-def is_frame(path, t):
-    pts = times(path)
+def native_index(pts, t):
+    """Match a native PTS, allowing millisecond-rounded labels."""
     i = bisect_left(pts, t)
-    return any(abs(x-t) <= 0.00051 for x in pts[max(0,i-1):i+1])
+    if i and (i == len(pts) or t - pts[i-1] <= pts[i] - t):
+        i -= 1
+    return i if abs(pts[i] - t) <= 0.00051 else None
+
+
+def photo_index(path, t):
+    pts = times(path)
+    i = native_index(pts, t)
+    # Legacy photo times between frames select the next presented frame.
+    return bisect_left(pts, t) if i is None else i
+
+
+def spans_frames(path, start, end):
+    pts = times(path)
+    return bisect_right(pts, end) - bisect_left(pts, start) >= 2
 
 
 def within(root, retained, name, t):
@@ -59,7 +73,7 @@ def template(slug, video, center, clips):
                 speed={}, parking_inventory="", speed_requested=False)
 
 
-def issues(root, d, retained, check_reads=True):
+def issues(root, d, retained, check_reads=True, source_hashes=None):
     """Return actionable failures in review order. Input is untrusted local JSON."""
     slug = d.get("slug")
     video = d.get("video")
@@ -99,7 +113,7 @@ def issues(root, d, retained, check_reads=True):
             v = d.get(section,{}).get(key)
             if not (isinstance(v,list) and len(v)==4 and within(root,retained,v[0],v[1])
                     and within(root,retained,v[0],v[2]) and v[2]>=v[1] and note(v[3])
-                    and (not key.endswith("_sequence") or v[2]>v[1])):
+                    and (not key.endswith("_sequence") or spans_frames(root/v[0],v[1],v[2]))):
                 missing.append(section+"."+key)
     if not note(d.get("vehicle_link")):
         missing.append("vehicle_link")
@@ -127,19 +141,24 @@ def issues(root, d, retained, check_reads=True):
         missing.append("confirmation_source")
     if mode=="user_explicit" and not note(d.get("user_confirmation")):
         missing.append("user_confirmation")
+    if source_hashes is None:
+        source_hashes = {}
     unique=set()
     full_reads=set()
     for row in d.get("reads",[]):
         if not (isinstance(row,list) and len(row)==3 and within(root,retained,row[0],row[1])
-                and is_frame(root/row[0],row[1]) and isinstance(row[2],str) and row[2].strip()):
+                and isinstance(row[2],str) and row[2].strip()
+                and (index := native_index(times(root/row[0]),row[1])) is not None):
             missing.append("reads native PTS and spaced characters")
             break
         observed=row[2].split()
         if (len(observed)!=len(d["plate"]) or
             any(x!=y and not (mode=="user_explicit" and x=="?") for x,y in zip(observed,d["plate"]))):
             missing.append("conflicting character reads")
-        pts=times(root/row[0])
-        frame = (row[0], bisect_left(pts,row[1]-0.00051))
+        clip = row[0]
+        if clip not in source_hashes:
+            source_hashes[clip] = sha256_file(root/clip).hex()
+        frame = (source_hashes[clip], index)
         unique.add(frame)
         if observed == list(d["plate"]):
             full_reads.add(frame)
@@ -168,7 +187,7 @@ def guard(root, inc, source_hashes):
     d=json.loads(r["review_json"])
     if not isinstance(d,dict):
         raise ValueError("Expected review object")
-    missing=issues(root,d,retained)
+    missing=issues(root,d,retained,source_hashes=source_hashes)
     if missing:
         raise ValueError("Incomplete evidence: "+", ".join(missing))
     expected=[d["offence_photo"]]

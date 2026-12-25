@@ -2,6 +2,10 @@
 
 ## Public preview
 
+- Export evidence photos by original frame index. Older photos that captured a different frame can now fail validation. Recheck the selection against the original, regenerate affected photos and inspect them before publishing.
+- Require at least two native frames for sequence observations. Identical copies of one source frame count as one plate read, even under different filenames.
+- Check for extra report rows across fully staged sets during unfiltered validation and report how many rows were not checked.
+- Exclude superseded evidence from pending transfer plans when incident numbering changes. This does not delete uploaded files.
 - Consolidated original frame timing, plate checks and shared test footage generation. Use `traffic.py verify-plate --plate TST1001K` for a checksum check.
 - Blocked duplicate confirmations across case IDs, changed originals, contradictory speed subjects and inconsistent Drive checksums.
 
