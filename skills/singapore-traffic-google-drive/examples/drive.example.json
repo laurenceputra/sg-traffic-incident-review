@@ -1,0 +1,7 @@
+{
+  "backend": "drive",
+  "source_folder_id": "<originals-folder-id>",
+  "folder_id": "<reports-folder-id>",
+  "asset_folder_id": "<evidence-folder-id>",
+  "writer_doc_id": "<shared-writer-google-doc-id>"
+}

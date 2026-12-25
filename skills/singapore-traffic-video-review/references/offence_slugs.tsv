@@ -1,0 +1,16 @@
+slug	description	match_terms	checklist_path
+red_rt	Red-light right turn	red right red_rt	references/offences/signals.md
+park_dbl_yel	Illegal parking on double yellow lines	double yellow dbl yel park_dbl_yel	references/offences/parking.md
+park_solid_wht_div	Parked on lane with solid white line divider	solid white solid wht divider div park_solid_wht_div	references/offences/parking.md
+full_bus	Full-day bus lane	bus lane full-day bus full day bus full_bus	references/offences/bus-lane.md
+dang_left_cross	Dangerous left turn crossing another lane	left cross cut dang_left_cross	references/offences/lane-discipline.md
+dang_junc_chg	Dangerous lane change in a junction	junction lane change dang_junc_chg	references/offences/lane-discipline.md
+road_hog	Road hogging / slow travel in lane 1 with clear road ahead	road hog road_hog lane1 lane 1 clear road ahead	references/offences/road-hogging.md
+cross_chev	Crossing painted chevron	cross chevron cross_chev cross-chev	references/offences/lane-discipline.md
+park_zebra	Parking at zebra crossing area	zebra crossing park_zebra	references/offences/parking.md
+lane_dis	Lane discipline violation	lane discipline lane_dis straight-only lane right turn from straight-only lane	references/offences/lane-discipline.md
+ill_park	Illegal parking (catch-all)	illegal parking ill park ill_park coach parking coach bay parking	references/offences/parking.md
+driv_skills	Unsafe lane positioning / straddling the road centre line	unsafe lane positioning split laning straddling centre line driv_skills	references/offences/lane-discipline.md
+stop_dbl_yel_zigzag	Stopping beside double yellow zigzag lines	stop stopping double yellow zigzag double yellow zig zag stop_dbl_yel_zigzag	references/offences/parking.md
+obstruct_traffic	Obstruction of traffic	obstruction of traffic obstruct traffic obstruct_traffic	references/offences/lane-discipline.md
+unsafe_overtake	Unsafe overtaking	unsafe overtake dangerous overtake unsafe overtaking dangerous overtaking single lane overtake passing at a bend unsafe_overtake	references/offences/lane-discipline.md

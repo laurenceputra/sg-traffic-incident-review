@@ -1,0 +1,4 @@
+interface:
+  display_name: "Singapore Traffic Video Review"
+  short_description: "Evidence-gated Singapore dashcam violation review"
+  default_prompt: "Use $singapore-traffic-video-review to review dashcam videos for Singapore driving or parking violations with evidence checks before final reporting."

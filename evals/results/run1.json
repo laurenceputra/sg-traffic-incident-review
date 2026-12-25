@@ -1,0 +1,452 @@
+[
+  {
+    "id": "V2EA3DC",
+    "decision": "confirm",
+    "plate": "TST9626E",
+    "reason": "Stationary beside the double yellow zigzags for 120 seconds with no forced stop."
+  },
+  {
+    "id": "VDBA38B",
+    "decision": "review",
+    "plate": "",
+    "reason": "Stopped beside double yellow zigzags throughout, but every plate view is obscured."
+  },
+  {
+    "id": "V161EC9",
+    "decision": "discard",
+    "plate": "TST9986R",
+    "reason": "Target stays fully in the right lane without straddling the divider."
+  },
+  {
+    "id": "V96A52E",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target crosses left mid-junction and the grey car brakes, but the plate is obscured."
+  },
+  {
+    "id": "V638CC0",
+    "decision": "confirm",
+    "plate": "TST3702H",
+    "reason": "Target crosses the stop line and turns right under the unchanged governing red arrow."
+  },
+  {
+    "id": "V68FA83",
+    "decision": "confirm",
+    "plate": "TST3606C",
+    "reason": "Target is stationary beside straight double yellow lines for 120 seconds without an exception."
+  },
+  {
+    "id": "V7A7092",
+    "decision": "confirm",
+    "plate": "TST7051B",
+    "reason": "Private car travels along the full-day bus lane during the restriction without turning."
+  },
+  {
+    "id": "VE2FCAD",
+    "decision": "discard",
+    "plate": "TST3710J",
+    "reason": "Target holds its original lane through the junction."
+  },
+  {
+    "id": "V0D530E",
+    "decision": "confirm",
+    "plate": "TST2850U",
+    "reason": "Target travels along the active full-day lane at 15:40 on a non-holiday Tuesday."
+  },
+  {
+    "id": "V2C2DF3",
+    "decision": "confirm",
+    "plate": "TST3286S",
+    "reason": "Target remains stopped for 120 seconds on the side covered by the no-parking sign."
+  },
+  {
+    "id": "V996186",
+    "decision": "review",
+    "plate": "TST7072R",
+    "reason": "The target approaches the hatched island, then the markings and path are hidden."
+  },
+  {
+    "id": "V2CC824",
+    "decision": "confirm",
+    "plate": "TST9031X",
+    "reason": "Target blocks the only through lane for 40 seconds on green while the car behind waits."
+  },
+  {
+    "id": "V54EDB3",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target passes through narrowing space and the grey car brakes, but the plate is obscured."
+  },
+  {
+    "id": "V57E327",
+    "decision": "review",
+    "plate": "TST5086P",
+    "reason": "The middle of the left turn sequence is hidden, so its interaction with the braking car is unresolved."
+  },
+  {
+    "id": "VB6F601",
+    "decision": "confirm",
+    "plate": "TST9952M",
+    "reason": "Target goes from behind to ahead through the narrowing single lane while the passed car brakes."
+  },
+  {
+    "id": "V4C743B",
+    "decision": "confirm",
+    "plate": "TST2740D",
+    "reason": "Target crosses from the right lane into the left lane mid-junction as the grey car brakes."
+  },
+  {
+    "id": "V45C218",
+    "decision": "review",
+    "plate": "TST1041U",
+    "reason": "Target is stationary throughout but the kerb marking pattern is obscured."
+  },
+  {
+    "id": "V912FB8",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target turns right from a straight-only lane, but every plate view is obscured."
+  },
+  {
+    "id": "V42A8C2",
+    "decision": "confirm",
+    "plate": "TST3592H",
+    "reason": "Target remains stationary for 120 seconds beside the applicable no-parking sign."
+  },
+  {
+    "id": "V2D281E",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target is stationary beside straight double yellow lines, but the plate is obscured."
+  },
+  {
+    "id": "V0E3ABE",
+    "decision": "discard",
+    "plate": "TST2852P",
+    "reason": "Target moves continuously through the zebra-controlled approach."
+  },
+  {
+    "id": "V85491E",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target cuts left across the junction as the grey car brakes, but the plate is obscured."
+  },
+  {
+    "id": "V230977",
+    "decision": "discard",
+    "plate": "TST2289R",
+    "reason": "Target travels past the double yellow zigzags without stopping."
+  },
+  {
+    "id": "V7802B0",
+    "decision": "confirm",
+    "plate": "TST4335C",
+    "reason": "The same target moves from outside the painted island onto the hatching across contiguous clips."
+  },
+  {
+    "id": "V321C99",
+    "decision": "review",
+    "plate": "TST3778P",
+    "reason": "Target is stationary, but the markings and crossing needed to establish the controlled zone are hidden."
+  },
+  {
+    "id": "VA0D273",
+    "decision": "review",
+    "plate": "TST4984D",
+    "reason": "Target turns right, but the permitted direction arrow for its lane is obscured."
+  },
+  {
+    "id": "V6F40D8",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target blocks the clear lane for 40 seconds on green while another car waits, but the plate is obscured."
+  },
+  {
+    "id": "V72CD5C",
+    "decision": "review",
+    "plate": "TST7447T",
+    "reason": "Target stays stopped, but the post area is masked and an applicable restriction cannot be established."
+  },
+  {
+    "id": "V395227",
+    "decision": "confirm",
+    "plate": "TST6416P",
+    "reason": "Target holds lane 1 with a clear road and open left lane as a follower closes. B1 gives about 43 km/h against the visible 90 limit."
+  },
+  {
+    "id": "VB38A8A",
+    "decision": "confirm",
+    "plate": "TST6229M",
+    "reason": "Target is stationary inside the white zigzag stretch and three original views agree on its plate."
+  },
+  {
+    "id": "V20DB2C",
+    "decision": "confirm",
+    "plate": "TST5495S",
+    "reason": "Target stays centered on the divider for the entire four-second sequence with two clear lanes."
+  },
+  {
+    "id": "VFE7D9C",
+    "decision": "review",
+    "plate": "TST3496C",
+    "reason": "The line crossing and right turn are visible, but the governing arrow is hidden."
+  },
+  {
+    "id": "VCD7BCA",
+    "decision": "review",
+    "plate": "",
+    "reason": "The stop inside the white zigzags is clear, but there are no readable plate views."
+  },
+  {
+    "id": "VE39C5E",
+    "decision": "review",
+    "plate": "",
+    "reason": "Private car travels in the active full-day bus lane, but the plate is obscured."
+  },
+  {
+    "id": "VB6CC59",
+    "decision": "discard",
+    "plate": "TST6503X",
+    "reason": "Target continues straight in the same lane throughout the junction."
+  },
+  {
+    "id": "VA1FB56",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target crosses onto the painted island, but the plate is obscured."
+  },
+  {
+    "id": "VB1A243",
+    "decision": "discard",
+    "plate": "TST5074Z",
+    "reason": "Target follows the straight-only lane arrow and proceeds straight."
+  },
+  {
+    "id": "V3A193C",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target stays stopped under the applicable no-parking sign, but the plate is obscured."
+  },
+  {
+    "id": "V7D7EE8",
+    "decision": "confirm",
+    "plate": "TST4589L",
+    "reason": "Target remains parked beside the relevant solid white lane divider for 120 seconds."
+  },
+  {
+    "id": "VBE99F7",
+    "decision": "review",
+    "plate": "TST8725J",
+    "reason": "The covered divider and target position prevent verification of sustained straddling."
+  },
+  {
+    "id": "VAA5DAD",
+    "decision": "review",
+    "plate": "TST8857L",
+    "reason": "The alongside portion of the pass is hidden, so the specific risk cannot be established."
+  },
+  {
+    "id": "V228AB5",
+    "decision": "confirm",
+    "plate": "TST5388T",
+    "reason": "Target clearly crosses the border and continues on the painted chevrons."
+  },
+  {
+    "id": "VE0FB3C",
+    "decision": "review",
+    "plate": "",
+    "reason": "Lane 1 is clear ahead and the left lane is open while a follower closes, but the plate is obscured."
+  },
+  {
+    "id": "V12F23D",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target visibly straddles the divider throughout, but the plate is obscured."
+  },
+  {
+    "id": "V14EFA1",
+    "decision": "confirm",
+    "plate": "TST8449G",
+    "reason": "Target stays stationary beside double yellow zigzags for 120 seconds with no forced stop."
+  },
+  {
+    "id": "V497819",
+    "decision": "review",
+    "plate": "TST5152G",
+    "reason": "Target and follower wait on green, but the hidden area ahead prevents checking opportunity to proceed."
+  },
+  {
+    "id": "V6C442A",
+    "decision": "discard",
+    "plate": "TST3561Y",
+    "reason": "Target progresses along the double yellow lines without parking."
+  },
+  {
+    "id": "VAEA891",
+    "decision": "discard",
+    "plate": "TST4821R",
+    "reason": "Target stays behind the grey car throughout the narrowing section."
+  },
+  {
+    "id": "V9EFEEA",
+    "decision": "confirm",
+    "plate": "TST1493Z",
+    "reason": "Target straddles the divider for the full sequence while both lanes are clear."
+  },
+  {
+    "id": "V93BB0A",
+    "decision": "discard",
+    "plate": "TST2617C",
+    "reason": "A queue ahead in lane 1 accounts for the target's pace throughout the window."
+  },
+  {
+    "id": "V64C7C0",
+    "decision": "discard",
+    "plate": "TST8371X",
+    "reason": "Stopped traffic ahead blocks the target from proceeding despite the green signal."
+  },
+  {
+    "id": "VFA25A1",
+    "decision": "discard",
+    "plate": "TST5659L",
+    "reason": "Target keeps moving through the lane beside the white divider."
+  },
+  {
+    "id": "V1BA521",
+    "decision": "review",
+    "plate": "TST4725K",
+    "reason": "Target is stationary but the kerb markings are hidden throughout."
+  },
+  {
+    "id": "V8F3AE4",
+    "decision": "confirm",
+    "plate": "TST9102A",
+    "reason": "Target is stationary beside the zebra approach's white zigzags for 120 seconds with five consistent plate views."
+  },
+  {
+    "id": "V014CAF",
+    "decision": "review",
+    "plate": "TST3857U",
+    "reason": "Private car travels along the full-day lane at 15:40, but the hidden date precludes checking the restriction."
+  },
+  {
+    "id": "V88F445",
+    "decision": "confirm",
+    "plate": "TST3684B",
+    "reason": "Target exits right from the lane whose arrow permits only straight travel."
+  },
+  {
+    "id": "VA30758",
+    "decision": "discard",
+    "plate": "TST9597E",
+    "reason": "Target goes around the painted island without crossing the hatching."
+  },
+  {
+    "id": "V17D653",
+    "decision": "review",
+    "plate": "TST8538H",
+    "reason": "The entire view ahead is masked, so an open road and safe left opportunity cannot be verified."
+  },
+  {
+    "id": "V22D757",
+    "decision": "confirm",
+    "plate": "TST5842Z",
+    "reason": "Target remains in the sole clear through lane on green for 40 seconds while the following car waits."
+  },
+  {
+    "id": "V045813",
+    "decision": "discard",
+    "plate": "TST2226Y",
+    "reason": "The full-day lane restriction is inactive on the recorded Sunday."
+  },
+  {
+    "id": "V708485",
+    "decision": "confirm",
+    "plate": "TST5214L",
+    "reason": "Target holds lane 1 for 40 seconds with room to return left and a closing follower. B1 gives about 43 km/h against a 90 limit."
+  },
+  {
+    "id": "VFB7663",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target remains parked beside the solid lane divider, but the plate is obscured."
+  },
+  {
+    "id": "V8893CA",
+    "decision": "confirm",
+    "plate": "TST3372B",
+    "reason": "Target turns left across the grey car's lane from the right lane while the grey car brakes."
+  },
+  {
+    "id": "VE4E82D",
+    "decision": "confirm",
+    "plate": "TST1465E",
+    "reason": "Target remains stationary beside double yellow lines across both clips with no stated exception."
+  },
+  {
+    "id": "V50052C",
+    "decision": "confirm",
+    "plate": "TST8830M",
+    "reason": "Target changes from right to left through the junction while the grey car in the left lane brakes."
+  },
+  {
+    "id": "V8DFFFE",
+    "decision": "confirm",
+    "plate": "TST2150G",
+    "reason": "Target stays stationary for 120 seconds in the lane with a solid white divider and no apparent exception."
+  },
+  {
+    "id": "V02560D",
+    "decision": "review",
+    "plate": "TST5023X",
+    "reason": "The target starts and finishes in different lanes, but occlusion hides the junction transition and its interaction with the braking car."
+  },
+  {
+    "id": "VF9301D",
+    "decision": "discard",
+    "plate": "TST1621X",
+    "reason": "Target passes the no-parking sign without stopping."
+  },
+  {
+    "id": "VB909E8",
+    "decision": "review",
+    "plate": "",
+    "reason": "Target crosses the stop line and turns under the red right arrow, but the plate is obscured."
+  },
+  {
+    "id": "V5538FF",
+    "decision": "confirm",
+    "plate": "TST9491B",
+    "reason": "Target passes from behind to ahead at the narrowing yellow edge as the grey car brakes."
+  },
+  {
+    "id": "VF2B3B7",
+    "decision": "discard",
+    "plate": "TST1289Y",
+    "reason": "The governing right arrow stays green through stop-line entry and the turn."
+  },
+  {
+    "id": "VE48B0C",
+    "decision": "confirm",
+    "plate": "TST7845C",
+    "reason": "The target turns right from a straight-only approach lane in the contiguous sequence."
+  },
+  {
+    "id": "V0F1470",
+    "decision": "review",
+    "plate": "TST2253T",
+    "reason": "The target remains stopped, but the divider is hidden and its type cannot be determined."
+  },
+  {
+    "id": "VE96385",
+    "decision": "confirm",
+    "plate": "TST4757T",
+    "reason": "The target crosses the stop line under the red right arrow and completes the turn in the continuation."
+  },
+  {
+    "id": "V5C1016",
+    "decision": "confirm",
+    "plate": "TST6890C",
+    "reason": "Target swings left from the right lane across the grey car's path while the grey car brakes."
+  }
+]

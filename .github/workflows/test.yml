@@ -1,0 +1,24 @@
+name: Offline regression suite
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          python evals/generate.py "$RUNNER_TEMP/sheets"
+          python evals/score.py "$RUNNER_TEMP/sheets/key.json" evals/results/run{1,2,3}.json > "$RUNNER_TEMP/actual.json"
+          diff -u evals/results/summary.json "$RUNNER_TEMP/actual.json"

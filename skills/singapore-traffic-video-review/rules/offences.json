@@ -1,0 +1,17 @@
+{
+  "park_dbl_yel": [["stationary_sequence","double_yellow_beside_vehicle"],["queue_or_brief_stop","active_loading_or_boarding"]],
+  "park_solid_wht_div": [["stationary_sequence","solid_white_divider_and_position"],["edge_line","queue_or_brief_stop","active_loading_or_boarding"]],
+  "park_zebra": [["stationary_sequence","white_zigzag_zone_and_position"],["yield_or_emergency","wrong_marking"]],
+  "stop_dbl_yel_zigzag": [["stationary_sequence","double_yellow_zigzag_and_position"],["forced_stop","straight_yellow_lines"]],
+  "ill_park": [["stationary_sequence","applicable_restriction_and_source","vehicle_position"],["specific_registered_offence","exception_or_queue"]],
+  "full_bus": [["full_day_markings","lane_travel_sequence","local_clock_verified"],["permitted_turn","exempt_vehicle"]],
+  "red_rt": [["right_arrow_red_before_entry","stop_line_entry_sequence","turn_path"],["already_entered","different_signal"]],
+  "dang_junc_chg": [["starting_lane","junction_path_sequence","finishing_lane","unsafe_interaction"],["natural_lane_alignment","perspective_overlap"]],
+  "dang_left_cross": [["starting_lane","left_crossing_sequence","finishing_lane","unsafe_interaction"],["permitted_path","perspective_overlap"]],
+  "cross_chev": [["chevron_marking","vehicle_crossing_sequence"],["perspective_overlap"]],
+  "lane_dis": [["lane_and_permitted_direction","actual_path_sequence"],["arrow_for_other_lane","permitted_alternative"]],
+  "driv_skills": [["divider_type","sustained_straddle_sequence"],["normal_lane_change","temporary_avoidance"]],
+  "obstruct_traffic": [["obstruction_sequence","duration_and_effect_on_traffic","opportunity_to_proceed"],["queue_signal_or_hazard"]],
+  "unsafe_overtake": [["behind_alongside_ahead_sequence","road_width_and_visibility","specific_risk","applicable_provisions"],["ordinary_merge","perspective_overlap"]],
+  "road_hog": [["lane_one_sequence","clear_road_window","safe_left_opportunity","following_traffic_effect","limit_and_source"],["overtaking_or_right_turn","queue_or_obstruction"]]
+}

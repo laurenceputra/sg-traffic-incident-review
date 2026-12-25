@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic schematic decisions only",
+  "runs": 3,
+  "totals": {
+    "decisions": 225,
+    "decision_matches": 225,
+    "plate_field_matches": 224,
+    "readable": 180,
+    "readable_exact": 179,
+    "expected_review": 90,
+    "correct_review": 90,
+    "confirmed": 90,
+    "false_confirmations": 0,
+    "wrong_confirmed_plates": 0
+  },
+  "discrepancies": [
+    {
+      "run": 3,
+      "id": "V014CAF",
+      "slug": "full_bus",
+      "variant": "ambiguous",
+      "decision_correct": true,
+      "plate_correct": false
+    }
+  ]
+}

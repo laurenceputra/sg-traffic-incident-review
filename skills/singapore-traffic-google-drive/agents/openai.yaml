@@ -1,0 +1,4 @@
+interface:
+  display_name: "Singapore Traffic Google Drive"
+  short_description: "Stage and verify traffic report files in Google Drive"
+  default_prompt: "Use $singapore-traffic-google-drive to stage Singapore dashcam footage, run the local review and verify the report and evidence in Google Drive."
