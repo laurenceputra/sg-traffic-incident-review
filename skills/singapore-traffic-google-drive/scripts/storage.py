@@ -6,6 +6,7 @@ for the authenticated listing, download, conditional updates and writer lock.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+import csv
 import hashlib
 import json
 import os
@@ -121,6 +122,33 @@ def write_json(path, data):
         temp.unlink(missing_ok=True)
 
 
+def _report_assets(root, current):
+    """Read references only; other sets' originals need not be staged."""
+    referenced = set()
+    path = root / REPORT
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Cannot reconcile pending evidence without the merged report")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        fields = rows.fieldnames or []
+        if len(fields) != len(set(fields)) or not {"filenames", "screenshot name"}.issubset(fields):
+            raise ValueError("Cannot reconcile pending evidence: invalid merged report header")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("Cannot reconcile pending evidence: incomplete merged report row")
+            videos = [name.strip() for name in row["filenames"].split(";") if name.strip()]
+            photos = [name.strip() for name in row["screenshot name"].split(";") if name.strip()]
+            for group, suffix in ((videos, ".mp4"), (photos, ".jpg")):
+                if not group or any(not n.endswith(suffix) or not _safe_name(n, "assets") for n in group):
+                    raise ValueError("Cannot reconcile pending evidence: invalid merged report filename")
+                referenced.update(group)
+            # Speed notes use the first photo's basename and aren't listed in
+            # the TSV. Within the validated scope the handoff is authoritative.
+            if photos[0] not in current:
+                referenced.add(photos[0][:-4] + ".md")
+    return referenced
+
+
 def save_sync_plan(root, touched, report_changed, *, reviewed=None):
     """Snapshot every current record, even when only its contents changed."""
     root = Path(root)
@@ -138,25 +166,40 @@ def save_sync_plan(root, touched, report_changed, *, reviewed=None):
     assets = [checked_entry(name, action, "assets", "asset_folder_id") for name, action in touched]
     if len({a["name"] for a in assets}) != len(assets):
         raise ValueError("Duplicate asset in sync plan")
-    # A later case may only touch records. Retain earlier upload obligations
-    # for this isolated Drive run until it has been reconciled and archived.
+    # Carry pending evidence still referenced by the merged report. Only a
+    # validated evidence handoff can supersede earlier transfer obligations.
     if cfg["backend"] == "drive" and (root / PLAN).is_file():
         previous = _load(root / PLAN)
         if (previous.get("schema_version") != SCHEMA or previous.get("commit_required") is not True
                 or any(previous.get(key) != value for key, value in cfg.items())):
             raise ValueError("Reconcile pending writes before changing destination or plan version")
         current = {a["name"] for a in assets}
+        previous_report = next((r for r in previous["records"] if r["name"] == REPORT), None)
+        referenced = None
+        if reviewed is not None and previous["assets"]:
+            if current:
+                referenced = _report_assets(root, current)
+                if not {n for n in current if not n.endswith(".md")}.issubset(referenced):
+                    raise ValueError("Cannot reconcile pending evidence: current evidence missing from report")
+            elif (previous_report is None or REPORT not in reviewed or any(
+                    previous_report[k] != reviewed[REPORT][k] for k in ("bytes", "sha256"))):
+                raise ValueError("Report changed since pending plan. Revalidate affected evidence before planning")
         prior = set()
         for entry in previous["assets"]:
             name = entry["name"]
-            if name in prior or not _safe_name(name, "assets"):
+            if (not _safe_name(name, "assets") or name in prior
+                    or set(entry) != {"name", "operation", "bytes", "sha256", "parent_folder_id", "state"}
+                    or entry["operation"] not in ("create", "reuse", "upsert")
+                    or type(entry["bytes"]) is not int or entry["bytes"] <= 0
+                    or not isinstance(entry["sha256"], str) or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
+                    or entry["parent_folder_id"] != cfg["asset_folder_id"] or entry["state"] != "pending"):
                 raise ValueError("Invalid or duplicate earlier pending asset")
             prior.add(name)
-            if name not in current:
+            if name not in current and (referenced is None or name in referenced):
                 if _entry(root, name, entry["operation"], "assets", cfg["asset_folder_id"]) != entry:
                     raise ValueError("Earlier pending evidence changed. Reconcile before continuing")
                 assets.append(entry)
-        if any(r["name"] == REPORT and r["operation"] == "upsert" for r in previous["records"]):
+        if previous_report is not None and previous_report["operation"] == "upsert":
             report_changed = True
     records = [checked_entry(name, "verify" if name == REPORT and not report_changed
                              else "upsert", "records", "folder_id") for name in names]

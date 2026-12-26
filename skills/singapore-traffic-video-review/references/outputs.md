@@ -8,6 +8,8 @@ By default the reviewer orders sets using the original filenames in the run. If 
 
 After `complete`, inspect the returned images at full size. For confirmed cases check the final videos against their originals, the six-column report and any ASCII speed note. Use `scripts/traffic.py validate --workspace RUN --set YYYYMMDD_HHMMSS` for the confirmed set. Use the same `--plate PLATE` filter if finalizing a single vehicle. An unresolved case records its status and missing fact without creating a new report entry or final media.
 
+Without `--set`, `validate` checks for extra report rows in every fully staged source set. With `--plate`, it checks only matching incidents, not set completeness. The `unchecked_rows` count covers report rows outside the validated incidents, including historical dates and unstaged sets. A pass does not certify those rows.
+
 The result file `traffic_outputs.json` describes the latest operation only. Schema version 1 has `records`, `assets`, `set` and `plate`. Each file entry includes its bare `name`, `operation`, size in `bytes` and `sha256`. A records-only operation has an empty asset list and null set and plate. The case history stays in the records. Keep drafts, original clips, contact sheets, measurements and the result file outside the final evidence selection.
 
 ## Record and evidence names

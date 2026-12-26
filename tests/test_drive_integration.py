@@ -250,3 +250,88 @@ class DriveCompanion(unittest.TestCase):
         self.config.write_text(json.dumps({**CONFIG, "asset_folder_id": "different"}))
         self.drive("plan", ok=False)
         self.assertEqual(self.plan.read_bytes(), before)
+
+    def test_reverse_order_reconciles_pending_evidence(self):
+        self.drive("stage")
+
+        def confirm(case, video, plate, first, *, speed=False):
+            slug = "road_hog" if speed else "park_dbl_yel"
+            prepared = self.invoke(CORE, "prepare", "--case", case, "--video", video,
+                                   "--slug", slug, "--at", str(first))
+            draft = Path(prepared["draft"])
+            data = populate(json.loads(draft.read_text()), plate)
+            data["first_s"] = first
+            draft.write_text(json.dumps(data))
+            if speed:
+                segments = [dict(kind="markings", clip=video, subject="target", pitch_m=12,
+                                 crossings_s=[2, 2.5, 3], landmarks="Synthetic edges",
+                                 source="Synthetic geometry", uncertainty="Synthetic bounds")]
+                (self.root / (case + "_speed.json")).write_text(json.dumps(
+                    dict(plate=plate, context="Synthetic", limit="Synthetic", segments=segments)))
+            self.invoke(CORE, "complete", "--case", case)
+            return {a["name"] for a in json.loads(self.handoff.read_text())["assets"]}
+
+        def planned():
+            return {a["name"] for a in json.loads(self.plan.read_text())["assets"]}
+
+        # An independent pending set survives even when its original is not staged.
+        shutil.copyfile(self.source, self.root / self.earlier)
+        other = confirm("other_set", self.earlier, "TST1003E", 1, speed=True)
+        self.drive("plan")
+        (self.root / self.earlier).unlink()
+        old = confirm("later", self.front, "TST1001K", 2, speed=True)
+        self.assertEqual(len(old), 4)
+        self.drive("plan")
+        self.assertEqual(planned(), old | other)
+        previous = self.plan.read_bytes()
+        current = confirm("earlier", self.front, "TST1002H", 1)
+        self.assertEqual(len(current), 7)
+        self.assertEqual(len(current | old), 11)
+        self.invoke(CORE, "review")
+        self.assertIn("Report changed since pending plan", self.drive("plan", ok=False))
+        self.assertEqual(self.plan.read_bytes(), previous)
+        self.invoke(CORE, "finalize", "--set", self.stem)
+        self.drive("plan")
+        self.assertEqual(planned(), current | other)
+
+        # Legacy pending entries can already have been uploaded. They are not
+        # transfer obligations once superseded, and need not still exist locally.
+        legacy = json.loads(self.plan.read_bytes())
+        legacy["assets"].extend(a for a in json.loads(previous)["assets"] if a["name"] in old)
+        mistargeted = copy.deepcopy(legacy)
+        mistargeted["assets"][-1]["parent_folder_id"] = "elsewhere"
+        self.plan.write_text(json.dumps(mistargeted))
+        saved = self.plan.read_bytes()
+        self.assertIn("Invalid or duplicate earlier pending asset", self.drive("plan", ok=False))
+        self.assertEqual(self.plan.read_bytes(), saved)
+        self.plan.write_text(json.dumps(legacy))
+        obsolete = sorted(old)[0]
+        size = (self.root / obsolete).stat().st_size
+        (self.root / obsolete).unlink()
+        self.files.append(dict(name=obsolete, id="old-evidence", size=size, parent_ids=["assets"]))
+        self.inventory()
+        self.drive("plan")
+        self.assertEqual(planned(), current | other)
+        self.assertTrue(all((self.root / name).is_file() for name in old - {obsolete}))
+
+        # A partial rerun and a subsequent records-only handoff must keep the
+        # other plate and its Markdown, and the report write must stay pending.
+        self.invoke(CORE, "finalize", "--set", self.stem, "--plate", "TST1002H")
+        self.assertEqual(len(json.loads(self.handoff.read_text())["assets"]), 3)
+        self.drive("plan")
+        self.assertEqual(planned(), current | other)
+        self.invoke(CORE, "review")
+        self.drive("plan")
+        self.assertEqual(planned(), current | other)
+        report = next(r for r in json.loads(self.plan.read_text())["records"]
+                      if r["name"] == "driving_violations_report.txt")
+        self.assertEqual(report["operation"], "upsert")
+
+        self.simulate_delivery()
+        opts = ["--readback-dir", str(self.downloads)]
+        result = self.drive("sync-status", *opts)
+        self.assertTrue(result["drive_complete"])
+        self.assertNotIn(obsolete, {f["name"] for f in result["files"]})
+        self.assertEqual(self.drive("validate", "--set", self.stem, *opts)["drive"], "passed")
+        shutil.copyfile(self.source, self.root / self.earlier)
+        self.assertEqual(self.drive("validate", "--set", self.earlier[:15], *opts)["drive"], "passed")

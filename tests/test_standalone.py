@@ -95,3 +95,29 @@ class Standalone(unittest.TestCase):
         catalog.write_text(json.dumps({"schema_version": 99, "sources": [self.video]}))
         self.call("review", ok=False)
         self.assertFalse((self.run_dir / "traffic_outputs.json").exists())
+
+    def test_validate_checks_only_represented_sets_and_reports_unchecked_rows(self):
+        # A catalog reserves set 1 for a clip absent from this partial workspace.
+        catalog = {"schema_version": 1, "sources": ["20261201_110000_NF.mp4", self.video]}
+        (self.run_dir / "source_catalog.json").write_text(json.dumps(catalog))
+        case = ["--case", "scope"]
+        draft = Path(self.call("prepare", *case, "--video", self.video, "--at", "1",
+                               "--slug", "park_dbl_yel")["draft"])
+        draft.write_text(json.dumps(populate(json.loads(draft.read_text()))))
+        self.call("complete", *case)
+        report = self.run_dir / "driving_violations_report.txt"
+        header, row = report.read_text().splitlines()
+        unstaged = row.replace("2_i1", "1_i1")
+        historical = row.replace("2026-12-01", "2026-11-30").replace("20261201", "20261130")
+        report.write_text("\n".join([header, row, unstaged, historical]) + "\n")
+        self.assertEqual(self.call("validate")["unchecked_rows"], 2)
+        # The same orphan row is an error once its set is fully staged.
+        make_clip(self.run_dir / catalog["sources"][0])
+        self.call("validate", ok=False)
+        self.assertEqual(self.call("validate", "--set", self.stem)["unchecked_rows"], 2)
+        with report.open("a") as stream:
+            stream.write(row.replace("2_i1", "2_i99").replace("TST1001K", "TST1002H") + "\n")
+        self.call("validate", ok=False)
+        self.call("validate", "--set", self.stem, ok=False)
+        result = self.call("validate", "--set", self.stem, "--plate", "TST1001K")
+        self.assertEqual(result["unchecked_rows"], 3)

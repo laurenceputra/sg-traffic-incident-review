@@ -431,7 +431,9 @@ def extract_original_frame(src, seconds, target):
     if not ffmpeg:
         fail("ffmpeg not installed; cannot extract full-frame evidence")
     temp=target.with_suffix(".pending.jpg")
-    cmd=[ffmpeg,"-hide_banner","-loglevel","error","-y","-i",str(src),"-ss",f"{seconds:.3f}",
+    index = evidence.photo_index(src, seconds)
+    cmd=[ffmpeg,"-hide_banner","-loglevel","error","-xerror","-y","-i",str(src),
+         "-map","0:v:0","-vf",f"select='eq(n,{index})'","-fps_mode","passthrough",
          "-frames:v","1","-q:v","2",str(temp)]
     try:
         subprocess.run(cmd,check=True)
@@ -633,7 +635,7 @@ def validate(args):
     cols,rows=read_tsv(root/"driving_violations_report.txt",REPORT)
     if not rows:fail("Canonical report missing or empty")
     allowed=registered_slugs(root,args.slug_registry)
-    incidents,_=grouped_events(root,target,allowed,args.plate)
+    incidents,all_groups=grouped_events(root,target,allowed,args.plate)
     report_by_key={(r["date"],r["incident_index"]):r for r in rows}
     if len(report_by_key)!=len(rows):fail("Duplicate report rows")
     expected_files=set()
@@ -676,18 +678,19 @@ def validate(args):
         for name,source in ((inc["front_name"],inc["front"]),(inc["rear_name"],inc["rear"]),*inc["support_assets"]):
             if source and not same_media_bytes(root/name, root/source):
                 fail("Final video differs from untouched source bytes: "+name)
-    if target and not args.plate:
-        relevant=incidents[0]["group"]
-        day=relevant["date"]
-        day=f"{day[:4]}-{day[4:6]}-{day[6:]}"
-        prefix=f'{relevant["set_index"]}_i' if relevant["set_count"]>1 else 'i'
-        actual={r["incident_index"] for r in rows if r["date"]==day and
-                r["incident_index"].startswith(prefix)}
-        required_indexes={inc["index"] for inc in incidents}
-        if actual!=required_indexes:
-            fail(f"Report has extra/missing rows for video set: expected {required_indexes}, got {actual}")
+    # Every incident above matched a unique report row. Only remaining rows
+    # from fully staged, in-scope sets are errors; catalogs may include other sets.
+    unchecked = set(report_by_key) - {(inc["row"]["date"], inc["index"]) for inc in incidents}
+    if unchecked and not args.plate:
+        for group in all_groups:
+            if not in_scope(group, target) or not all((root / name).is_file() for name in group["cameras"].values()):
+                continue
+            day = group["time"].date().isoformat()
+            prefix = f'{group["set_index"]}_i' if group["set_count"] > 1 else 'i'
+            if any(date == day and index.startswith(prefix) for date, index in unchecked):
+                fail("Report has extra/missing rows for video set: " + group["stem"])
     print(json.dumps({"command":"validate","incidents":len(incidents),"local":"passed",
-                      "assets":sorted(expected_files)}))
+                      "unchecked_rows":len(unchecked),"assets":sorted(expected_files)}))
 
 
 AUDIT = ["source_video","window_id","paired_video","start_time","end_time","markings_inventory",
@@ -871,7 +874,7 @@ def review_state(args):
     elif decision not in VALID_STATUS:
         missing.append("decision")
     elif decision=="confirmed":
-        missing.extend(evidence.issues(root,d,set(d["clips"])))
+        missing.extend(evidence.issues(root,d,set(d["clips"]),source_hashes=meta["hashes"]))
         if not PLATE.fullmatch(d["plate"]) or not plate_checksum(d["plate"])[0]:
             missing.append("verify full plate and checksum")
         if d.get("speed",{}).get("state")=="calculated":
